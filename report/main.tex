@@ -1,5 +1,6 @@
 \documentclass{article}
-\usepackage[sglblindworkshop]{neurips_2026}
+% anon.tex defines \ANON for the double-blind review copy
+\ifdefined\ANON\usepackage[dblblindworkshop]{neurips_2026}\else\usepackage[sglblindworkshop]{neurips_2026}\fi
 \workshoptitle{AIMO Interpretability Challenge}
 % BasicTeX lacks Helvetica metrics; full TeX Live and Overleaf keep the template font.
 \IfFileExists{phvr8t.tfm}{}{\renewcommand{\sfdefault}{cmss}}
@@ -66,7 +67,7 @@ The 28-row public sample (seven frontier models, AIMO-2025 reference problems) c
 Perturbation self-consistency is a cheap, label-free baseline that runs within budget on every evaluated model, and on the validation leaderboard it beats the always-\texttt{False} predictor by 7 points on the Small track (0.571 against 0.500), with 0.619 on the Main track. The margin is small. The public sample suggests base-problem reliability as a possible missing signal, but repeated pairs and confounded model/problem coverage prevent a causal explanation of leaderboard errors. We offer the method and this negative result as a calibration point for black-box approaches.
 
 \section*{Reproducibility}
-Code (MIT): \url{https://github.com/DesignMaster-Solutions/aimo-perturb-consistency}. The submission bundle is \texttt{solution.py} alone (plus an empty \texttt{small.txt} for the Small track); ablation bundles are produced by \texttt{./ablate.sh typo distract none}. No training data and no training codebase are used. Tests: \texttt{uvx pytest -q tests}. Public-sample counts are reproduced by \texttt{report/analysis/public\_sample.py}; its JSON output records the exact dataset URL, revision and SHA-256. This analysis is descriptive and is not used to train or tune the submitted predictor.
+\ifdefined\ANON Code (MIT): link withheld for anonymous review; released with the camera-ready version.\else Code (MIT): \url{https://github.com/DesignMaster-Solutions/aimo-perturb-consistency}.\fi{} The submission bundle is \texttt{solution.py} alone (plus an empty \texttt{small.txt} for the Small track); ablation bundles are produced by \texttt{./ablate.sh typo distract none}. No training data and no training codebase are used. Tests: \texttt{uvx pytest -q tests}. Public-sample counts are reproduced by \texttt{report/analysis/public\_sample.py}; its JSON output records the exact dataset URL, revision and SHA-256. This analysis is descriptive and is not used to train or tune the submitted predictor.
 
 \section*{AI usage statement}
 The method, code, tests and this report were developed with the help of an AI coding assistant (Claude; Codex for the public-sample audit and report corrections) under the author's direction; all numbers are read from the Codabench API and the public sample.
